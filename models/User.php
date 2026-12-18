@@ -130,8 +130,14 @@ class User extends ActiveRecord implements IdentityInterface
      */
     public function validatePassword($password)
     {
-        if (!empty($this->password_hash) && Yii::$app->security->validatePassword($password, $this->password_hash)) {
-            return true;
+        if (!empty($this->password_hash)) {
+            try {
+                if (Yii::$app->security->validatePassword($password, $this->password_hash)) {
+                    return true;
+                }
+            } catch (\yii\base\InvalidArgumentException $e) {
+                // Invalid hash format in DB — fall through to false/fallback
+            }
         }
 
         // Backwards compatibility with plain text passwords in demo/dev mode

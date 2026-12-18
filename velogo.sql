@@ -158,11 +158,11 @@ INSERT INTO `bikes` (`id`, `slug`, `name`, `type_code`, `type_label`, `price_hou
 (7, 'ecargo', 'E-Cargo Transporter', 'electro', 'ГРУЗОВОЙ ЭЛЕКТРОБАЙК', 750, 2700, 'M', 'images/ecargo.jpg', 'Передняя деревянная платформа для пикников, вещей или двух детей. Мощный мотор 500W.', 4.90, 29, 'Грузовой', 'до 50 км', '28.5 кг', 'Дисковая гидравлика', 'Сталь усиленная', 'available', 1),
 (8, 'fatbike', 'ElectroScout Fatbike', 'electro', 'ЭЛЕКТРО-ВЕЗДЕХОД', 650, 2400, 'L', 'images/fatbike.jpg', 'Сверхширокие покрышки 4.0" проедут по песку Финского залива и лесным тропинкам без пробуксовки.', 4.88, 41, 'Вездеход', 'до 55 км', '24.0 кг', 'Гидравлика 180мм', 'Алюминий Fat-geometry', 'available', 3);
 
--- Пользователи (хэш пароля 'admin123' и 'demo123')
--- password_hash для 'admin123' и 'demo123'
+-- Пользователи (хэш пароля 'anna123' и 'admin')
+-- password_hash для 'anna123' и 'admin'
 INSERT INTO `users` (`id`, `username`, `auth_key`, `password_hash`, `email`, `full_name`, `phone`, `birth_date`, `default_address`, `bonus_points`, `role`, `is_verified`, `status`, `created_at`, `updated_at`) VALUES
-(1, 'anna', 'auth_key_anna_kovaleva_12345678', 'y$uL167bP3PbrPJDh.0GoWrO3NdXwZ8ag8MF7YZ2cSNlA9dfRbNw83e', 'anna.k@mail.ru', 'Анна Ковалёва', '+7 (999) 123-45-67', '1998-06-14', 'Санкт-Петербург, Приморский парк Победы, станция №4', 420, 'user', 1, 10, 1712832000, 1712832000),
-(2, 'admin', 'auth_key_admin_secret_987654321', 'y$Xm/w/bneSFGBp.f7OrLie.K1OA9SefTBPGvIrF3o.o0gEQehPevrW', 'admin@velogo.ru', 'Главный Администратор', '+7 (800) 555-35-35', '1990-01-01', 'Санкт-Петербург, Парк Горького', 1000, 'admin', 1, 10, 1704067200, 1704067200);
+(1, 'anna', 'auth_key_anna_kovaleva_12345678', '$2y$10$OqpxuCQbpbj8zfK6h.biCuiFFIRdhHj9.V3HPHi0lm9oUD4/tlAdi', 'anna.k@mail.ru', 'Анна Ковалёва', '+7 (999) 123-45-67', '1998-06-14', 'Санкт-Петербург, Приморский парк Победы, станция №4', 420, 'user', 1, 10, 1712832000, 1712832000),
+(2, 'admin', 'auth_key_admin_secret_987654321', '$2y$10$h68kSJuTZEualGutQnJmduAfuKnFz4HG/AKNTYciTkIJSBVn6txeq', 'admin@velogo.ru', 'Главный Администратор', '+7 (800) 555-35-35', '1990-01-01', 'Санкт-Петербург, Парк Горького', 1000, 'admin', 1, 10, 1704067200, 1704067200);
 
 -- Аренды для Анны Ковалёвой (текущая активная и история)
 INSERT INTO `rentals` (`id`, `rental_number`, `user_id`, `bike_id`, `start_station_id`, `end_station_id`, `tariff_type`, `start_time`, `end_time`, `duration_hours`, `pin_code`, `helmet_included`, `insurance_included`, `holder_included`, `base_price`, `addons_price`, `discount_amount`, `total_price`, `status`, `route_name`, `distance_km`, `created_at`) VALUES
